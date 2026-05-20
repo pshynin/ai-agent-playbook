@@ -1,0 +1,86 @@
+# CLAUDE.md — <project name>
+
+> Copy this file to your project root and fill in the `<…>` placeholders.
+> Delete this banner once filled.
+
+## Project overview
+
+<2–4 sentences: what this project is, who uses it, what it does.>
+
+## Tech stack
+
+- Language(s): <…>
+- Framework(s): <…>
+- Runtime: <…>
+- Package manager: <npm | pnpm | yarn | poetry | pip | cargo | go mod | …>
+
+## Commands
+
+| Task | Command |
+|------|---------|
+| Install dependencies | `<…>` |
+| Run dev | `<…>` |
+| Run tests | `<…>` |
+| Run a single test | `<…>` |
+| Typecheck | `<…>` |
+| Lint | `<…>` |
+| Format | `<…>` |
+| Build | `<…>` |
+
+If a command does not apply, write `n/a`. Do not invent commands.
+
+## Project structure
+
+```
+<top-level layout, 5–15 lines>
+```
+
+## Coding conventions
+
+- <e.g. "Use named exports, not default exports">
+- <e.g. "Prefer functional components">
+- <e.g. "Error types live in `errors.ts`">
+
+## Testing conventions
+
+- Framework: <…>
+- Test files live in: <…>
+- Naming: <…>
+- What counts as covered: <…>
+
+## Architecture boundaries
+
+- <e.g. "Frontend never imports from `server/`. Use the API client.">
+- <e.g. "Database access goes through the repository layer.">
+
+## Forbidden areas (require explicit human approval before changes)
+
+- `<path/to/auth/>`
+- `<path/to/billing/>`
+- `<path/to/migrations/>`
+- `<path/to/deploy/>`
+- `<path/to/secrets/>`
+- <any other production-risk path>
+
+Agents must stop and ask before touching these, even if the slice spec mentions them.
+
+## Rules for AI agents
+
+- Implement only what the slice spec asks for. No unrelated refactors.
+- Do not change public contracts (types, API shapes, DB schema) outside the slice spec without approval.
+- Run the commands above before declaring a slice done.
+- Stop and ask if the spec is wrong, incomplete, or requires touching a forbidden area.
+
+## PR size rules
+
+- One slice per PR.
+- Target ≤ 300 lines of real change. Hard cap ~500.
+- Reviewable in 10–20 minutes.
+- Prefer vertical slices (db → api → ui → test for one behavior) over layer splits.
+
+## Deployment / CI
+
+- CI config: <`.github/workflows/…` | `.gitlab-ci.yml` | …>
+- Branch model: <e.g. "trunk-based on `main`, feature branches squash-merged">
+- Deploy mechanism: <…>
+- Environments: <dev | staging | prod and how to tell them apart>
